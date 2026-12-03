@@ -877,12 +877,12 @@
           <p class="sub">When enabled with a Version Code higher than a customer&rsquo;s installed APK (for example <strong>4</strong> if customers have v1.1/v1.2 installed), opening the app automatically displays an <strong>Update Available</strong> popup. For <strong>v1.1</strong> APKs, include a valid <code>https://...</code> Google Play or hosted <code>.apk</code> download URL.</p>
           <div class="grid-2">
             <div>
-              <label>Latest Version Code (integer &mdash; current app is 9)</label>
-              <input id="relVersionCode" type="number" min="1" value="9" />
+              <label>Latest Version Code (integer &mdash; current app is 10)</label>
+              <input id="relVersionCode" type="number" min="1" value="10" />
             </div>
             <div>
-              <label>Latest Version Name (e.g. 1.8)</label>
-              <input id="relVersionName" placeholder="1.8" value="1.8" />
+              <label>Latest Version Name (e.g. 1.9)</label>
+              <input id="relVersionName" placeholder="1.9" value="1.9" />
             </div>
             <div>
               <label>Minimum Required Version Code (force update below this)</label>
@@ -1031,7 +1031,7 @@
         `CREATE TABLE IF NOT EXISTS content_pages (slug TEXT PRIMARY KEY, title TEXT NOT NULL, subtitle TEXT NOT NULL DEFAULT '', body TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL DEFAULT '');`,
         `CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY, reference_code TEXT NOT NULL, user_id TEXT NOT NULL, product_id TEXT NOT NULL, product_title TEXT NOT NULL, brand_id TEXT NOT NULL, brand_name TEXT NOT NULL, action_type TEXT NOT NULL, selected_variant TEXT, listed_price NUMERIC(12,2), currency TEXT NOT NULL DEFAULT 'INR', whatsapp_number TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Redirected to WhatsApp', created_at_ms BIGINT NOT NULL);`,
         `CREATE TABLE IF NOT EXISTS media_assets (id TEXT PRIMARY KEY, mime_type TEXT NOT NULL, data_base64 TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());`,
-        `CREATE TABLE IF NOT EXISTS app_release_config (id TEXT PRIMARY KEY, latest_version_code INTEGER NOT NULL DEFAULT 9, latest_version_name TEXT NOT NULL DEFAULT '1.8', min_supported_version_code INTEGER NOT NULL DEFAULT 1, release_notes TEXT NOT NULL DEFAULT '', update_url TEXT NOT NULL DEFAULT '', is_active BOOLEAN NOT NULL DEFAULT FALSE, treasure_card_url TEXT NOT NULL DEFAULT 'https://thrivehernetwork.in/tht-shopping-card/', yearly_calendar_url TEXT NOT NULL DEFAULT 'https://thrivehernetwork.in/thriveher-yearly-calendar/', updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());`,
+        `CREATE TABLE IF NOT EXISTS app_release_config (id TEXT PRIMARY KEY, latest_version_code INTEGER NOT NULL DEFAULT 10, latest_version_name TEXT NOT NULL DEFAULT '1.9', min_supported_version_code INTEGER NOT NULL DEFAULT 1, release_notes TEXT NOT NULL DEFAULT '', update_url TEXT NOT NULL DEFAULT '', is_active BOOLEAN NOT NULL DEFAULT FALSE, treasure_card_url TEXT NOT NULL DEFAULT 'https://thrivehernetwork.in/tht-shopping-card/', yearly_calendar_url TEXT NOT NULL DEFAULT 'https://thrivehernetwork.in/thriveher-yearly-calendar/', updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());`,
         `ALTER TABLE app_release_config ADD COLUMN IF NOT EXISTS treasure_card_url TEXT NOT NULL DEFAULT 'https://thrivehernetwork.in/tht-shopping-card/';`,
         `ALTER TABLE app_release_config ADD COLUMN IF NOT EXISTS yearly_calendar_url TEXT NOT NULL DEFAULT 'https://thrivehernetwork.in/thriveher-yearly-calendar/';`,
         `CREATE TABLE IF NOT EXISTS app_festival_config (id TEXT PRIMARY KEY, theme_mode TEXT NOT NULL DEFAULT 'DEFAULT', auto_mode BOOLEAN NOT NULL DEFAULT FALSE, custom_greeting_title TEXT NOT NULL DEFAULT '', custom_greeting_subtitle TEXT NOT NULL DEFAULT '', custom_splash_url TEXT NOT NULL DEFAULT '', highlight_offers BOOLEAN NOT NULL DEFAULT TRUE, offer_badge_text TEXT NOT NULL DEFAULT 'Festive Offer', celebration_id TEXT NOT NULL DEFAULT '', celebration_title TEXT NOT NULL DEFAULT '', celebration_message TEXT NOT NULL DEFAULT '', celebration_cta_label TEXT NOT NULL DEFAULT '', celebration_cta_url TEXT NOT NULL DEFAULT '', celebration_active BOOLEAN NOT NULL DEFAULT FALSE, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());`,
@@ -1062,7 +1062,7 @@
         ON CONFLICT (section_key) DO NOTHING;`);
 
       await sql(`INSERT INTO app_release_config (id, latest_version_code, latest_version_name, min_supported_version_code, release_notes, update_url, is_active)
-        VALUES ('android', 9, '1.8', 1, 'Latest ThriveHer Network build with animated GIF banners, festival themes, animated splash screens, and celebration greetings.', '', FALSE)
+        VALUES ('android', 10, '1.9', 1, 'Latest ThriveHer Network build with uncropped animated Splash Screen, real e-commerce category photos, animated GIF banners, and festival themes.', '', FALSE)
         ON CONFLICT (id) DO NOTHING;`);
     }
 
@@ -1366,8 +1366,8 @@
       ).join('');
 
       if (state.releaseConfig) {
-        const vCode = state.releaseConfig.latest_version_code ?? 9;
-        const vName = state.releaseConfig.latest_version_name || '1.8';
+        const vCode = state.releaseConfig.latest_version_code ?? 10;
+        const vName = state.releaseConfig.latest_version_name || '1.9';
         const active = !!state.releaseConfig.is_active;
         document.getElementById('relVersionCode').value = vCode;
         document.getElementById('relVersionName').value = vName;
@@ -2165,8 +2165,8 @@
     }
 
     async function saveAppReleaseConfig() {
-      const versionCode = Number(document.getElementById('relVersionCode').value || 9);
-      const versionName = document.getElementById('relVersionName').value.trim() || '1.8';
+      const versionCode = Number(document.getElementById('relVersionCode').value || 10);
+      const versionName = document.getElementById('relVersionName').value.trim() || '1.9';
       const minCode = Number(document.getElementById('relMinVersionCode').value || 1);
       let updateUrl = document.getElementById('relUpdateUrl').value.trim();
       if (/^https?:\/\/github\.com\/[^/]+\/[^/]+\/blob\/.+\.apk(\?.*)?$/i.test(updateUrl)) {
